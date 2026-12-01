@@ -1,8 +1,8 @@
 // Signing benchmark harness for OpenPDF, used by run.py.
 //
 // Each iteration parses the document and signs it incrementally in memory
-// (append mode, adbe.pkcs7.detached with SHA-256 through PdfPKCS7, RSA key,
-// invisible field), using OpenPDF's public API and BouncyCastle (its
+// (append mode, adbe.pkcs7.detached with SHA-256 through PdfPKCS7, RSA or
+// ECDSA key, invisible field), using OpenPDF's public API and BouncyCastle (its
 // optional signing dependency). OpenPDF has no PAdES mode.
 //
 //   java -cp openpdf-core.jar:lib/*:classes OpenPdfSignBench --key key.pem --cert cert.pem [--out out.pdf] file.pdf
@@ -118,8 +118,12 @@ public class OpenPdfSignBench {
                 default -> file = args[i];
             }
         }
-        key = KeyFactory.getInstance("RSA").generatePrivate(
-                new PKCS8EncodedKeySpec(pem(Files.readString(Path.of(keyPath)), "PRIVATE KEY")));
+        PKCS8EncodedKeySpec spec = new PKCS8EncodedKeySpec(pem(Files.readString(Path.of(keyPath)), "PRIVATE KEY"));
+        try {
+            key = KeyFactory.getInstance("RSA").generatePrivate(spec);
+        } catch (java.security.spec.InvalidKeySpecException notRsa) {
+            key = KeyFactory.getInstance("EC").generatePrivate(spec);
+        }
         chain = new Certificate[] {CertificateFactory.getInstance("X.509").generateCertificate(
                 new ByteArrayInputStream(pem(Files.readString(Path.of(certPath)), "CERTIFICATE")))};
         byte[] data = Files.readAllBytes(Path.of(file));

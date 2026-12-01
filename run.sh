@@ -2,7 +2,8 @@
 # Builds the pdfrs harnesses in release mode and runs the comparison benchmark.
 # Run ./setup.sh once first. Extra arguments go to run.py, e.g.:
 #   ./run.sh                                  # text extraction (default)
-#   ./run.sh --operation sign                 # signing
+#   ./run.sh --operation sign                 # signing (RSA-2048 key)
+#   ./run.sh --operation sign --key p256      # signing with an ECDSA P-256 key
 #   ./run.sh --libs pdfrs mupdf --iterations 20
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"

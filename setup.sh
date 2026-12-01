@@ -41,27 +41,35 @@ fi
 uv/uv pip install -q --python venv/bin/python --upgrade pypdf pymupdf pyhanko pyhanko-certvalidator
 venv/bin/python -c "import pypdf, pymupdf; from importlib.metadata import version; print('pypdf', pypdf.__version__, '| PyMuPDF', pymupdf.VersionBind, '(MuPDF', pymupdf.VersionFitz + ') | pyHanko', version('pyhanko'))"
 
-# --- Signing key (shared by all signing harnesses) ------------------------
-if [ ! -f sign-key.pem ]; then
-  echo ">> generating the RSA-2048 signing key and self-signed certificate"
-  venv/bin/python - <<'EOF'
-import datetime
+# --- Signing keys (shared by all signing harnesses) -----------------------
+# RSA-2048 (sign-key.pem, the default) and ECDSA P-256 (sign-key-p256.pem),
+# each with a self-signed certificate; existing files are kept.
+echo ">> signing keys"
+venv/bin/python - <<'EOF'
+import datetime, os
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.x509.oid import NameOID
-key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
-name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "pdfrs benchmark signer")])
-now = datetime.datetime.now(datetime.timezone.utc)
-cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
-        .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
-        .not_valid_after(now + datetime.timedelta(days=3650))
-        .add_extension(x509.KeyUsage(True, True, False, False, False, False, False, False, False), critical=True)
-        .sign(key, hashes.SHA256()))
-open("sign-key.pem", "wb").write(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
-open("sign-cert.pem", "wb").write(cert.public_bytes(serialization.Encoding.PEM))
+for suffix, make, label in [
+    ("", lambda: rsa.generate_private_key(public_exponent=65537, key_size=2048), "RSA-2048"),
+    ("-p256", lambda: ec.generate_private_key(ec.SECP256R1()), "ECDSA P-256"),
+]:
+    if os.path.exists(f"sign-key{suffix}.pem"):
+        continue
+    print(f"   generating the {label} key and self-signed certificate")
+    key = make()
+    cn = "pdfrs benchmark signer" + ("" if not suffix else f" ({label})")
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, cn)])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
+            .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
+            .not_valid_after(now + datetime.timedelta(days=3650))
+            .add_extension(x509.KeyUsage(True, True, False, False, False, False, False, False, False), critical=True)
+            .sign(key, hashes.SHA256()))
+    open(f"sign-key{suffix}.pem", "wb").write(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+    open(f"sign-cert{suffix}.pem", "wb").write(cert.public_bytes(serialization.Encoding.PEM))
 EOF
-fi
 
 # --- OpenPDF ------------------------------------------------------------
 if [ ! -d openpdf-src/.git ]; then

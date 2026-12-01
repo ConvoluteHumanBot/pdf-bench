@@ -1,7 +1,7 @@
 """Signing benchmark harness for pyHanko, used by run.py.
 
 Each iteration parses the document and signs it incrementally in memory
-(PAdES, ETSI.CAdES.detached, RSA key, SHA-256, invisible field). Prints one
+(PAdES, ETSI.CAdES.detached, RSA or ECDSA key, SHA-256, invisible field). Prints one
 JSON line like the other harnesses.
 
     python pyhanko_sign_bench.py --key key.pem --cert cert.pem [--out out.pdf] file.pdf

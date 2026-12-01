@@ -1,7 +1,7 @@
 //! Signing benchmark harness for pdfrs, used by `run.py`.
 //!
 //! Each iteration parses the document and signs it incrementally in memory
-//! (PAdES baseline, RSA key, SHA-256, invisible field). Prints one JSON line
+//! (PAdES baseline, RSA or ECDSA key, SHA-256, invisible field). Prints one JSON line
 //! like the extraction harness.
 //!
 //! ```sh
