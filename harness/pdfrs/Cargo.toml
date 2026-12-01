@@ -1,0 +1,25 @@
+[package]
+name = "pdfrs-bench-harness"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[[bin]]
+name = "bench_extract"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench_sign"
+path = "src/bin/bench_sign.rs"
+
+[dependencies]
+# Local pdfrs checkout, expected next to this repository (../pdfrs).
+pdfrs = { path = "../../../pdfrs", features = ["pades"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1

@@ -1,0 +1,12 @@
+# Cargo output (run.sh builds into ~/pdfrs-bench/target; this covers manual builds)
+target/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

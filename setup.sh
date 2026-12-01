@@ -1,0 +1,92 @@
+#!/bin/bash
+# One-time setup of the comparison benchmark (Linux / WSL, no sudo needed).
+#
+# Installs, under $BENCH_HOME (default ~/pdfrs-bench):
+#   - Eclipse Temurin JDK 21           (to build and run OpenPDF)
+#   - uv + a Python venv with pypdf and PyMuPDF (MuPDF's official binding)
+#   - OpenPDF, built from a git clone of $OPENPDF_REPO (default ../openPDF)
+#
+# The OpenPDF working tree is never modified: it is cloned (committed HEAD)
+# and built inside $BENCH_HOME.
+#
+# Usage: ./setup.sh            (re-running is safe; finished steps are skipped)
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+BENCH_HOME="${BENCH_HOME:-$HOME/pdfrs-bench}"
+OPENPDF_REPO="${OPENPDF_REPO:-$ROOT/../openPDF}"
+mkdir -p "$BENCH_HOME"
+cd "$BENCH_HOME"
+
+# --- JDK 21 -------------------------------------------------------------
+if [ ! -x jdk/bin/java ]; then
+  echo ">> downloading Temurin JDK 21"
+  curl -fsSL -o jdk.tar.gz \
+    "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse"
+  mkdir -p jdk && tar -xzf jdk.tar.gz -C jdk --strip-components=1 && rm jdk.tar.gz
+fi
+export JAVA_HOME="$BENCH_HOME/jdk"
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version 2>&1 | head -1
+
+# --- uv + Python venv ---------------------------------------------------
+if [ ! -x uv/uv ]; then
+  echo ">> installing uv"
+  curl -fsSL https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="$BENCH_HOME/uv" UV_NO_MODIFY_PATH=1 sh >/dev/null
+fi
+if [ ! -x venv/bin/python ]; then
+  echo ">> creating Python venv"
+  uv/uv venv -q venv
+fi
+uv/uv pip install -q --python venv/bin/python --upgrade pypdf pymupdf pyhanko pyhanko-certvalidator
+venv/bin/python -c "import pypdf, pymupdf; from importlib.metadata import version; print('pypdf', pypdf.__version__, '| PyMuPDF', pymupdf.VersionBind, '(MuPDF', pymupdf.VersionFitz + ') | pyHanko', version('pyhanko'))"
+
+# --- Signing key (shared by all signing harnesses) ------------------------
+if [ ! -f sign-key.pem ]; then
+  echo ">> generating the RSA-2048 signing key and self-signed certificate"
+  venv/bin/python - <<'EOF'
+import datetime
+from cryptography import x509
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from cryptography.x509.oid import NameOID
+key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "pdfrs benchmark signer")])
+now = datetime.datetime.now(datetime.timezone.utc)
+cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
+        .serial_number(x509.random_serial_number()).not_valid_before(now - datetime.timedelta(days=1))
+        .not_valid_after(now + datetime.timedelta(days=3650))
+        .add_extension(x509.KeyUsage(True, True, False, False, False, False, False, False, False), critical=True)
+        .sign(key, hashes.SHA256()))
+open("sign-key.pem", "wb").write(key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()))
+open("sign-cert.pem", "wb").write(cert.public_bytes(serialization.Encoding.PEM))
+EOF
+fi
+
+# --- OpenPDF ------------------------------------------------------------
+if [ ! -d openpdf-src/.git ]; then
+  echo ">> cloning OpenPDF from $OPENPDF_REPO"
+  git clone -q "$OPENPDF_REPO" openpdf-src
+else
+  git -C openpdf-src fetch -q origin && git -C openpdf-src reset -q --hard origin/HEAD
+fi
+echo ">> building openpdf-core ($(git -C openpdf-src log -1 --format='%h %s'))"
+(cd openpdf-src && sh ./mvnw -q -B -pl openpdf-core -am package \
+   -DskipTests -Dcheckstyle.skip -Dmaven.javadoc.skip=true -Dgpg.skip -Djacoco.skip=true)
+jar=$(ls openpdf-src/openpdf-core/target/openpdf-*.jar | grep -v -e sources -e javadoc -e tests | head -1)
+cp "$jar" openpdf-core.jar
+echo "openpdf-core.jar <- $jar"
+# BouncyCastle: OpenPDF's optional dependency for signing, at the version its pom uses.
+echo ">> fetching OpenPDF's BouncyCastle dependencies"
+rm -rf lib && mkdir -p lib
+(cd openpdf-src && sh ./mvnw -q -B -pl openpdf-core dependency:copy-dependencies \
+   -DincludeGroupIds=org.bouncycastle -DoutputDirectory="$BENCH_HOME/lib")
+ls lib
+
+# --- Java harnesses -----------------------------------------------------
+mkdir -p classes
+javac -d classes -cp "openpdf-core.jar:lib/*" "$ROOT/harness/OpenPdfBench.java" "$ROOT/harness/OpenPdfSignBench.java"
+git -C openpdf-src log -1 --format='%h' > openpdf-commit.txt
+sed -n 's:.*<version>\(.*\)</version> *<!-- artifact.version -->.*:\1:p' openpdf-src/pom.xml | head -1 > openpdf-version.txt
+
+echo ">> setup complete in $BENCH_HOME"
