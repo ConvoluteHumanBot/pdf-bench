@@ -13,6 +13,10 @@ path = "src/main.rs"
 name = "bench_sign"
 path = "src/bin/bench_sign.rs"
 
+[[bin]]
+name = "profile_sign"
+path = "src/bin/profile_sign.rs"
+
 [dependencies]
 # Local pdfrs checkout, expected next to this repository (../pdfrs).
 pdfrs = { path = "../../../pdfrs", features = ["pades"] }
