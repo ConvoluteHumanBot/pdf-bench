@@ -1,4 +1,4 @@
-﻿# pdf-tinker benchmarks
+﻿# pdf-bench
 
 Performance tracking for [pdfrs](https://github.com/ConvoluteHumanBot/pdf-tinker): compares its **text extraction** and **signing** with other well-known PDF libraries on the same documents.
 
@@ -46,7 +46,7 @@ Clone the repositories side by side:
 github/
 ├── pdfrs/              pdfrs (pdf-tinker): built from source, provides the default corpus
 ├── openPDF/            OpenPDF repository: cloned and built by setup.sh
-└── pdf-tinker-bench/   this repository
+└── pdf-bench/          this repository (any folder name works)
 ```
 
 Override the locations with `PDFRS_REPO` and `OPENPDF_REPO`. The pdfrs harness has a Cargo path dependency on `../../../pdfrs`.
