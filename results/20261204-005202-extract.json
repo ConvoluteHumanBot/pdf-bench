@@ -1,0 +1,680 @@
+{
+  "environment": {
+    "date": "2026-12-04T00:51:06",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "pdfrs_commit": "cb18d17",
+    "pdfrs_build": "release, x86_64-unknown-linux-gnu",
+    "operation": "extract",
+    "openpdf": "3.0.6-SNAPSHOT (03e6e4ed)",
+    "warmup": 3,
+    "iterations": 10,
+    "budget_ms": 5000,
+    "versions": {
+      "pdfrs": "0.1.0",
+      "mupdf": "MuPDF 1.28.6",
+      "pypdf": "7.2.0",
+      "openpdf": "3.0.6-SNAPSHOT (03e6e4ed)"
+    }
+  },
+  "documents": [
+    {
+      "id": "doc-9333d22aee",
+      "size_kb": 361.2,
+      "libs": {
+        "pdfrs": {
+          "pages": 28,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 11.054,
+          "warm_ms": 11.009,
+          "iterations": 10,
+          "wall_ms": 156.5,
+          "rss_mb": 4.4
+        },
+        "openpdf": {
+          "pages": 28,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 306.286,
+          "warm_ms": 60.027,
+          "iterations": 10,
+          "wall_ms": 1174.8,
+          "rss_mb": 402.5
+        },
+        "mupdf": {
+          "pages": 28,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 36.459,
+          "warm_ms": 36.877,
+          "iterations": 10,
+          "wall_ms": 642.9,
+          "rss_mb": 57.3
+        },
+        "pypdf": {
+          "pages": 28,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 469.872,
+          "warm_ms": 472.025,
+          "iterations": 10,
+          "wall_ms": 7130.6,
+          "rss_mb": 44.9
+        }
+      },
+      "pages": 28
+    },
+    {
+      "id": "doc-3857345f42",
+      "size_kb": 370.5,
+      "libs": {
+        "pdfrs": {
+          "pages": 27,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 12.479,
+          "warm_ms": 12.088,
+          "iterations": 10,
+          "wall_ms": 171.4,
+          "rss_mb": 4.4
+        },
+        "openpdf": {
+          "pages": 27,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 347.126,
+          "warm_ms": 60.754,
+          "iterations": 10,
+          "wall_ms": 1258.4,
+          "rss_mb": 401.7
+        },
+        "mupdf": {
+          "pages": 27,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 35.83,
+          "warm_ms": 35.144,
+          "iterations": 10,
+          "wall_ms": 649.7,
+          "rss_mb": 57.3
+        },
+        "pypdf": {
+          "pages": 27,
+          "chars": 72739,
+          "page_errors": 0,
+          "cold_ms": 473.343,
+          "warm_ms": 479.342,
+          "iterations": 10,
+          "wall_ms": 6383.3,
+          "rss_mb": 44.6
+        }
+      },
+      "pages": 27
+    },
+    {
+      "id": "doc-3618bc84f9",
+      "size_kb": 424.4,
+      "libs": {
+        "pdfrs": {
+          "pages": 28,
+          "chars": 77678,
+          "page_errors": 0,
+          "cold_ms": 14.58,
+          "warm_ms": 13.488,
+          "iterations": 10,
+          "wall_ms": 184.5,
+          "rss_mb": 4.4
+        },
+        "openpdf": {
+          "pages": 28,
+          "chars": 72722,
+          "page_errors": 0,
+          "cold_ms": 300.494,
+          "warm_ms": 65.345,
+          "iterations": 10,
+          "wall_ms": 1242.1,
+          "rss_mb": 395.3
+        },
+        "mupdf": {
+          "pages": 28,
+          "chars": 77678,
+          "page_errors": 0,
+          "cold_ms": 46.416,
+          "warm_ms": 40.776,
+          "iterations": 10,
+          "wall_ms": 715.5,
+          "rss_mb": 57.5
+        },
+        "pypdf": {
+          "pages": 28,
+          "chars": 77678,
+          "page_errors": 0,
+          "cold_ms": 584.468,
+          "warm_ms": 561.36,
+          "iterations": 9,
+          "wall_ms": 7000.4,
+          "rss_mb": 45.0
+        }
+      },
+      "pages": 28
+    },
+    {
+      "id": "doc-104d99c2d7",
+      "size_kb": 421.7,
+      "libs": {
+        "pdfrs": {
+          "pages": 27,
+          "chars": 77501,
+          "page_errors": 0,
+          "cold_ms": 14.355,
+          "warm_ms": 14.253,
+          "iterations": 10,
+          "wall_ms": 189.3,
+          "rss_mb": 4.4
+        },
+        "openpdf": {
+          "pages": 27,
+          "chars": 72722,
+          "page_errors": 0,
+          "cold_ms": 307.702,
+          "warm_ms": 66.292,
+          "iterations": 10,
+          "wall_ms": 1282.1,
+          "rss_mb": 402.3
+        },
+        "mupdf": {
+          "pages": 27,
+          "chars": 77501,
+          "page_errors": 0,
+          "cold_ms": 42.777,
+          "warm_ms": 41.21,
+          "iterations": 10,
+          "wall_ms": 734.2,
+          "rss_mb": 57.6
+        },
+        "pypdf": {
+          "pages": 27,
+          "chars": 77501,
+          "page_errors": 0,
+          "cold_ms": 569.791,
+          "warm_ms": 552.935,
+          "iterations": 10,
+          "wall_ms": 7311.2,
+          "rss_mb": 43.9
+        }
+      },
+      "pages": 27
+    },
+    {
+      "id": "doc-be540d798c",
+      "size_kb": 631.3,
+      "libs": {
+        "pdfrs": {
+          "pages": 74,
+          "chars": 157489,
+          "page_errors": 0,
+          "cold_ms": 27.743,
+          "warm_ms": 22.591,
+          "iterations": 10,
+          "wall_ms": 307.7,
+          "rss_mb": 4.6
+        },
+        "openpdf": {
+          "pages": 74,
+          "chars": 157489,
+          "page_errors": 0,
+          "cold_ms": 339.857,
+          "warm_ms": 80.307,
+          "iterations": 10,
+          "wall_ms": 1480.8,
+          "rss_mb": 478.8
+        },
+        "mupdf": {
+          "pages": 74,
+          "chars": 158849,
+          "page_errors": 0,
+          "cold_ms": 82.688,
+          "warm_ms": 66.285,
+          "iterations": 10,
+          "wall_ms": 1025.9,
+          "rss_mb": 58.3
+        },
+        "pypdf": {
+          "pages": 74,
+          "chars": 158849,
+          "page_errors": 0,
+          "cold_ms": 769.901,
+          "warm_ms": 794.196,
+          "iterations": 7,
+          "wall_ms": 8072.5,
+          "rss_mb": 46.2
+        }
+      },
+      "pages": 74
+    },
+    {
+      "id": "doc-7be2248790",
+      "size_kb": 170.2,
+      "libs": {
+        "pdfrs": {
+          "pages": 3,
+          "chars": 19745,
+          "page_errors": 0,
+          "cold_ms": 2.149,
+          "warm_ms": 1.898,
+          "iterations": 10,
+          "wall_ms": 29.3,
+          "rss_mb": 3.8
+        },
+        "openpdf": {
+          "pages": 3,
+          "chars": 19745,
+          "page_errors": 0,
+          "cold_ms": 149.32,
+          "warm_ms": 25.175,
+          "iterations": 10,
+          "wall_ms": 520.8,
+          "rss_mb": 308.6
+        },
+        "mupdf": {
+          "pages": 3,
+          "chars": 19750,
+          "page_errors": 0,
+          "cold_ms": 18.753,
+          "warm_ms": 9.449,
+          "iterations": 10,
+          "wall_ms": 297.5,
+          "rss_mb": 57.6
+        },
+        "pypdf": {
+          "pages": 3,
+          "chars": 19745,
+          "page_errors": 0,
+          "cold_ms": 69.59,
+          "warm_ms": 36.687,
+          "iterations": 10,
+          "wall_ms": 722.9,
+          "rss_mb": 44.1
+        }
+      },
+      "pages": 3
+    },
+    {
+      "id": "doc-f3c2400395",
+      "size_kb": 62.4,
+      "libs": {
+        "pdfrs": {
+          "pages": 1,
+          "chars": 1257,
+          "page_errors": 0,
+          "cold_ms": 0.492,
+          "warm_ms": 0.333,
+          "iterations": 10,
+          "wall_ms": 7.8,
+          "rss_mb": 3.6
+        },
+        "openpdf": {
+          "pages": 1,
+          "chars": 1257,
+          "page_errors": 0,
+          "cold_ms": 77.978,
+          "warm_ms": 5.297,
+          "iterations": 10,
+          "wall_ms": 235.9,
+          "rss_mb": 140.9
+        },
+        "mupdf": {
+          "pages": 1,
+          "chars": 1257,
+          "page_errors": 0,
+          "cold_ms": 2.586,
+          "warm_ms": 1.471,
+          "iterations": 10,
+          "wall_ms": 192.7,
+          "rss_mb": 55.9
+        },
+        "pypdf": {
+          "pages": 1,
+          "chars": 1257,
+          "page_errors": 0,
+          "cold_ms": 38.142,
+          "warm_ms": 11.067,
+          "iterations": 10,
+          "wall_ms": 334.8,
+          "rss_mb": 41.1
+        }
+      },
+      "pages": 1
+    },
+    {
+      "id": "doc-cb6d0dc152",
+      "size_kb": 1462.5,
+      "libs": {
+        "pdfrs": {
+          "pages": 14,
+          "chars": 3881,
+          "page_errors": 0,
+          "cold_ms": 2.092,
+          "warm_ms": 1.734,
+          "iterations": 10,
+          "wall_ms": 49.0,
+          "rss_mb": 5.1
+        },
+        "openpdf": {
+          "pages": 14,
+          "chars": 3881,
+          "page_errors": 0,
+          "cold_ms": 193.547,
+          "warm_ms": 34.958,
+          "iterations": 10,
+          "wall_ms": 751.3,
+          "rss_mb": 331.7
+        },
+        "mupdf": {
+          "pages": 14,
+          "chars": 3881,
+          "page_errors": 0,
+          "cold_ms": 8.138,
+          "warm_ms": 6.199,
+          "iterations": 10,
+          "wall_ms": 271.6,
+          "rss_mb": 59.0
+        },
+        "pypdf": {
+          "pages": 14,
+          "chars": 3881,
+          "page_errors": 0,
+          "cold_ms": 97.258,
+          "warm_ms": 68.114,
+          "iterations": 10,
+          "wall_ms": 1101.6,
+          "rss_mb": 72.3
+        }
+      },
+      "pages": 14
+    },
+    {
+      "id": "doc-0d34ff7ff1",
+      "size_kb": 53.3,
+      "libs": {
+        "pdfrs": {
+          "pages": 1,
+          "chars": 1463,
+          "page_errors": 0,
+          "cold_ms": 0.592,
+          "warm_ms": 0.366,
+          "iterations": 10,
+          "wall_ms": 8.6,
+          "rss_mb": 3.5
+        },
+        "openpdf": {
+          "pages": 1,
+          "chars": 1463,
+          "page_errors": 0,
+          "cold_ms": 93.284,
+          "warm_ms": 6.963,
+          "iterations": 10,
+          "wall_ms": 264.3,
+          "rss_mb": 171.9
+        },
+        "mupdf": {
+          "pages": 1,
+          "chars": 1463,
+          "page_errors": 0,
+          "cold_ms": 2.783,
+          "warm_ms": 1.613,
+          "iterations": 10,
+          "wall_ms": 182.5,
+          "rss_mb": 55.8
+        },
+        "pypdf": {
+          "pages": 1,
+          "chars": 1463,
+          "page_errors": 0,
+          "cold_ms": 39.408,
+          "warm_ms": 14.795,
+          "iterations": 10,
+          "wall_ms": 362.9,
+          "rss_mb": 41.7
+        }
+      },
+      "pages": 1
+    },
+    {
+      "id": "doc-65286f4e0b",
+      "size_kb": 101.8,
+      "libs": {
+        "pdfrs": {
+          "pages": 4,
+          "chars": 2880,
+          "page_errors": 0,
+          "cold_ms": 1.226,
+          "warm_ms": 1.041,
+          "iterations": 10,
+          "wall_ms": 17.3,
+          "rss_mb": 3.8
+        },
+        "openpdf": {
+          "pages": 4,
+          "chars": 2879,
+          "page_errors": 0,
+          "cold_ms": 137.161,
+          "warm_ms": 12.213,
+          "iterations": 10,
+          "wall_ms": 344.9,
+          "rss_mb": 182.8
+        },
+        "mupdf": {
+          "pages": 4,
+          "chars": 2964,
+          "page_errors": 0,
+          "cold_ms": 8.989,
+          "warm_ms": 4.012,
+          "iterations": 10,
+          "wall_ms": 247.6,
+          "rss_mb": 56.5
+        },
+        "pypdf": {
+          "pages": 4,
+          "chars": 2878,
+          "page_errors": 0,
+          "cold_ms": 49.903,
+          "warm_ms": 16.021,
+          "iterations": 10,
+          "wall_ms": 512.5,
+          "rss_mb": 44.7
+        }
+      },
+      "pages": 4
+    },
+    {
+      "id": "doc-3df79d34ab",
+      "size_kb": 13.0,
+      "libs": {
+        "pdfrs": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 0.118,
+          "warm_ms": 0.024,
+          "iterations": 10,
+          "wall_ms": 4.5,
+          "rss_mb": 3.4
+        },
+        "openpdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 67.688,
+          "warm_ms": 0.953,
+          "iterations": 10,
+          "wall_ms": 143.0,
+          "rss_mb": 53.8
+        },
+        "mupdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 1.156,
+          "warm_ms": 0.3,
+          "iterations": 10,
+          "wall_ms": 159.3,
+          "rss_mb": 55.1
+        },
+        "pypdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 44.257,
+          "warm_ms": 0.779,
+          "iterations": 10,
+          "wall_ms": 240.2,
+          "rss_mb": 38.0
+        }
+      },
+      "pages": 1
+    },
+    {
+      "id": "doc-a7477d4823",
+      "size_kb": 64.5,
+      "libs": {
+        "pdfrs": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 0.132,
+          "warm_ms": 0.032,
+          "iterations": 10,
+          "wall_ms": 5.0,
+          "rss_mb": 3.4
+        },
+        "openpdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 79.44,
+          "warm_ms": 2.202,
+          "iterations": 10,
+          "wall_ms": 163.4,
+          "rss_mb": 67.1
+        },
+        "mupdf": {
+          "pages": 1,
+          "chars": 147,
+          "page_errors": 0,
+          "cold_ms": 5.268,
+          "warm_ms": 1.966,
+          "iterations": 10,
+          "wall_ms": 196.5,
+          "rss_mb": 55.9
+        },
+        "pypdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 27.34,
+          "warm_ms": 0.829,
+          "iterations": 10,
+          "wall_ms": 204.7,
+          "rss_mb": 38.4
+        }
+      },
+      "pages": 1
+    },
+    {
+      "id": "doc-329db9dc7a",
+      "size_kb": 30.0,
+      "libs": {
+        "pdfrs": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 0.135,
+          "warm_ms": 0.024,
+          "iterations": 10,
+          "wall_ms": 6.3,
+          "rss_mb": 3.4
+        },
+        "openpdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 85.192,
+          "warm_ms": 1.633,
+          "iterations": 10,
+          "wall_ms": 169.9,
+          "rss_mb": 59.7
+        },
+        "mupdf": {
+          "pages": 1,
+          "chars": 68,
+          "page_errors": 0,
+          "cold_ms": 3.813,
+          "warm_ms": 1.01,
+          "iterations": 10,
+          "wall_ms": 192.3,
+          "rss_mb": 55.6
+        },
+        "pypdf": {
+          "pages": 1,
+          "chars": 12,
+          "page_errors": 0,
+          "cold_ms": 27.869,
+          "warm_ms": 0.838,
+          "iterations": 10,
+          "wall_ms": 216.0,
+          "rss_mb": 38.1
+        }
+      },
+      "pages": 1
+    },
+    {
+      "id": "doc-494e0529ea",
+      "size_kb": 19.7,
+      "libs": {
+        "pdfrs": {
+          "pages": 2,
+          "chars": 476,
+          "page_errors": 0,
+          "cold_ms": 0.233,
+          "warm_ms": 0.113,
+          "iterations": 10,
+          "wall_ms": 5.1,
+          "rss_mb": 3.5
+        },
+        "openpdf": {
+          "pages": 2,
+          "chars": 476,
+          "page_errors": 0,
+          "cold_ms": 129.431,
+          "warm_ms": 5.156,
+          "iterations": 10,
+          "wall_ms": 252.8,
+          "rss_mb": 100.5
+        },
+        "mupdf": {
+          "pages": 2,
+          "chars": 528,
+          "page_errors": 0,
+          "cold_ms": 3.899,
+          "warm_ms": 2.122,
+          "iterations": 10,
+          "wall_ms": 195.8,
+          "rss_mb": 56.0
+        },
+        "pypdf": {
+          "pages": 2,
+          "chars": 476,
+          "page_errors": 0,
+          "cold_ms": 29.092,
+          "warm_ms": 5.02,
+          "iterations": 10,
+          "wall_ms": 321.8,
+          "rss_mb": 40.0
+        }
+      },
+      "pages": 2
+    }
+  ]
+}

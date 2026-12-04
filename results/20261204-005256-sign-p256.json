@@ -1,0 +1,457 @@
+{
+  "environment": {
+    "date": "2026-12-04T00:52:37",
+    "cpu": "Intel(R) Core(TM) Ultra 7 255H",
+    "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+    "pdfrs_commit": "cb18d17",
+    "pdfrs_build": "release, x86_64-unknown-linux-gnu",
+    "operation": "sign",
+    "key_type": "p256",
+    "key": "ECDSA P-256",
+    "openpdf": "3.0.6-SNAPSHOT (03e6e4ed)",
+    "warmup": 3,
+    "iterations": 10,
+    "budget_ms": 5000,
+    "versions": {
+      "pdfrs": "0.1.0",
+      "pyhanko": "0.38.2",
+      "openpdf": "3.0.6-SNAPSHOT (03e6e4ed)"
+    }
+  },
+  "documents": [
+    {
+      "id": "doc-9333d22aee",
+      "size_kb": 361.2,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 372684,
+          "cold_ms": 0.927,
+          "warm_ms": 0.596,
+          "iterations": 10,
+          "wall_ms": 15.6,
+          "rss_mb": 4.9
+        },
+        "openpdf": {
+          "output_bytes": 391660,
+          "cold_ms": 187.07,
+          "warm_ms": 11.795,
+          "iterations": 10,
+          "wall_ms": 783.0,
+          "rss_mb": 252.6
+        },
+        "pyhanko": {
+          "output_bytes": 375703,
+          "cold_ms": 39.193,
+          "warm_ms": 19.987,
+          "iterations": 10,
+          "wall_ms": 675.0,
+          "rss_mb": 72.4
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-3857345f42",
+      "size_kb": 370.5,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 382176,
+          "cold_ms": 0.927,
+          "warm_ms": 0.554,
+          "iterations": 10,
+          "wall_ms": 12.1,
+          "rss_mb": 4.8
+        },
+        "openpdf": {
+          "output_bytes": 401147,
+          "cold_ms": 183.195,
+          "warm_ms": 12.6,
+          "iterations": 10,
+          "wall_ms": 783.0,
+          "rss_mb": 261.5
+        },
+        "pyhanko": {
+          "output_bytes": 385196,
+          "cold_ms": 34.59,
+          "warm_ms": 20.722,
+          "iterations": 10,
+          "wall_ms": 660.8,
+          "rss_mb": 72.4
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-3618bc84f9",
+      "size_kb": 424.4,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 437444,
+          "cold_ms": 1.026,
+          "warm_ms": 0.578,
+          "iterations": 10,
+          "wall_ms": 13.6,
+          "rss_mb": 4.9
+        },
+        "openpdf": {
+          "output_bytes": 456422,
+          "cold_ms": 185.798,
+          "warm_ms": 13.961,
+          "iterations": 10,
+          "wall_ms": 797.1,
+          "rss_mb": 268.1
+        },
+        "pyhanko": {
+          "output_bytes": 440450,
+          "cold_ms": 35.321,
+          "warm_ms": 20.906,
+          "iterations": 10,
+          "wall_ms": 746.7,
+          "rss_mb": 72.5
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-104d99c2d7",
+      "size_kb": 421.7,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 434583,
+          "cold_ms": 1.114,
+          "warm_ms": 0.577,
+          "iterations": 10,
+          "wall_ms": 14.6,
+          "rss_mb": 4.9
+        },
+        "openpdf": {
+          "output_bytes": 453569,
+          "cold_ms": 183.598,
+          "warm_ms": 11.901,
+          "iterations": 10,
+          "wall_ms": 778.6,
+          "rss_mb": 263.4
+        },
+        "pyhanko": {
+          "output_bytes": 437592,
+          "cold_ms": 34.762,
+          "warm_ms": 21.477,
+          "iterations": 10,
+          "wall_ms": 712.7,
+          "rss_mb": 72.4
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-be540d798c",
+      "size_kb": 631.3,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 649169,
+          "cold_ms": 0.992,
+          "warm_ms": 0.512,
+          "iterations": 10,
+          "wall_ms": 14.8,
+          "rss_mb": 5.1
+        },
+        "openpdf": {
+          "output_bytes": 670348,
+          "cold_ms": 179.269,
+          "warm_ms": 11.072,
+          "iterations": 10,
+          "wall_ms": 741.2,
+          "rss_mb": 259.2
+        },
+        "pyhanko": {
+          "output_bytes": 653432,
+          "cold_ms": 30.917,
+          "warm_ms": 16.927,
+          "iterations": 10,
+          "wall_ms": 633.3,
+          "rss_mb": 72.6
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-7be2248790",
+      "size_kb": 170.2,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 176984,
+          "cold_ms": 0.606,
+          "warm_ms": 0.345,
+          "iterations": 10,
+          "wall_ms": 10.6,
+          "rss_mb": 4.2
+        },
+        "openpdf": {
+          "output_bytes": 196799,
+          "cold_ms": 188.049,
+          "warm_ms": 8.63,
+          "iterations": 10,
+          "wall_ms": 754.5,
+          "rss_mb": 187.7
+        },
+        "pyhanko": {
+          "output_bytes": 180425,
+          "cold_ms": 39.575,
+          "warm_ms": 24.39,
+          "iterations": 10,
+          "wall_ms": 742.8,
+          "rss_mb": 70.6
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-f3c2400395",
+      "size_kb": 62.4,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 66777,
+          "cold_ms": 0.407,
+          "warm_ms": 0.251,
+          "iterations": 10,
+          "wall_ms": 8.4,
+          "rss_mb": 3.9
+        },
+        "openpdf": {
+          "output_bytes": 85040,
+          "cold_ms": 193.429,
+          "warm_ms": 5.6,
+          "iterations": 10,
+          "wall_ms": 707.9,
+          "rss_mb": 184.2
+        },
+        "pyhanko": {
+          "output_bytes": 69107,
+          "cold_ms": 30.556,
+          "warm_ms": 18.032,
+          "iterations": 10,
+          "wall_ms": 663.5,
+          "rss_mb": 69.8
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-cb6d0dc152",
+      "size_kb": 1462.5,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 1500054,
+          "cold_ms": 1.43,
+          "warm_ms": 0.614,
+          "iterations": 10,
+          "wall_ms": 20.3,
+          "rss_mb": 6.5
+        },
+        "openpdf": {
+          "output_bytes": 1515703,
+          "cold_ms": 169.886,
+          "warm_ms": 9.964,
+          "iterations": 10,
+          "wall_ms": 735.6,
+          "rss_mb": 237.4
+        },
+        "pyhanko": {
+          "output_bytes": 1502027,
+          "cold_ms": 29.18,
+          "warm_ms": 14.743,
+          "iterations": 10,
+          "wall_ms": 595.6,
+          "rss_mb": 73.1
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-0d34ff7ff1",
+      "size_kb": 53.3,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 57157,
+          "cold_ms": 0.409,
+          "warm_ms": 0.219,
+          "iterations": 10,
+          "wall_ms": 6.2,
+          "rss_mb": 3.9
+        },
+        "openpdf": {
+          "output_bytes": 75494,
+          "cold_ms": 178.002,
+          "warm_ms": 5.481,
+          "iterations": 10,
+          "wall_ms": 695.9,
+          "rss_mb": 183.8
+        },
+        "pyhanko": {
+          "output_bytes": 59516,
+          "cold_ms": 29.068,
+          "warm_ms": 16.325,
+          "iterations": 10,
+          "wall_ms": 615.1,
+          "rss_mb": 69.4
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-65286f4e0b",
+      "size_kb": 101.8,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 106915,
+          "cold_ms": 0.555,
+          "warm_ms": 0.175,
+          "iterations": 10,
+          "wall_ms": 8.8,
+          "rss_mb": 3.9
+        },
+        "openpdf": {
+          "output_bytes": 122239,
+          "cold_ms": 158.748,
+          "warm_ms": 3.118,
+          "iterations": 10,
+          "wall_ms": 682.2,
+          "rss_mb": 178.7
+        },
+        "pyhanko": {
+          "output_bytes": 109001,
+          "cold_ms": 27.793,
+          "warm_ms": 14.045,
+          "iterations": 10,
+          "wall_ms": 603.0,
+          "rss_mb": 68.8
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-3df79d34ab",
+      "size_kb": 13.0,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 15843,
+          "cold_ms": 0.227,
+          "warm_ms": 0.128,
+          "iterations": 10,
+          "wall_ms": 5.4,
+          "rss_mb": 3.7
+        },
+        "openpdf": {
+          "output_bytes": 31488,
+          "cold_ms": 149.128,
+          "warm_ms": 3.167,
+          "iterations": 10,
+          "wall_ms": 609.2,
+          "rss_mb": 165.0
+        },
+        "pyhanko": {
+          "output_bytes": 17807,
+          "cold_ms": 27.862,
+          "warm_ms": 13.481,
+          "iterations": 10,
+          "wall_ms": 572.8,
+          "rss_mb": 68.2
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-a7477d4823",
+      "size_kb": 64.5,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 68741,
+          "cold_ms": 0.314,
+          "warm_ms": 0.177,
+          "iterations": 10,
+          "wall_ms": 6.2,
+          "rss_mb": 3.8
+        },
+        "openpdf": {
+          "output_bytes": 84157,
+          "cold_ms": 153.487,
+          "warm_ms": 4.016,
+          "iterations": 10,
+          "wall_ms": 629.3,
+          "rss_mb": 180.0
+        },
+        "pyhanko": {
+          "output_bytes": 70824,
+          "cold_ms": 49.833,
+          "warm_ms": 14.584,
+          "iterations": 10,
+          "wall_ms": 608.0,
+          "rss_mb": 68.9
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-329db9dc7a",
+      "size_kb": 30.0,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 33385,
+          "cold_ms": 0.276,
+          "warm_ms": 0.152,
+          "iterations": 10,
+          "wall_ms": 5.2,
+          "rss_mb": 3.7
+        },
+        "openpdf": {
+          "output_bytes": 48799,
+          "cold_ms": 162.929,
+          "warm_ms": 3.847,
+          "iterations": 10,
+          "wall_ms": 670.9,
+          "rss_mb": 177.5
+        },
+        "pyhanko": {
+          "output_bytes": 35466,
+          "cold_ms": 27.623,
+          "warm_ms": 14.642,
+          "iterations": 10,
+          "wall_ms": 593.8,
+          "rss_mb": 68.4
+        }
+      },
+      "pages": null
+    },
+    {
+      "id": "doc-494e0529ea",
+      "size_kb": 19.7,
+      "libs": {
+        "pdfrs": {
+          "output_bytes": 23252,
+          "cold_ms": 0.406,
+          "warm_ms": 0.3,
+          "iterations": 10,
+          "wall_ms": 8.0,
+          "rss_mb": 3.9
+        },
+        "openpdf": {
+          "output_bytes": 38551,
+          "cold_ms": 152.832,
+          "warm_ms": 4.491,
+          "iterations": 10,
+          "wall_ms": 635.3,
+          "rss_mb": 173.9
+        },
+        "pyhanko": {
+          "output_bytes": 25549,
+          "cold_ms": 30.448,
+          "warm_ms": 16.195,
+          "iterations": 10,
+          "wall_ms": 613.3,
+          "rss_mb": 69.5
+        }
+      },
+      "pages": null
+    }
+  ]
+}
