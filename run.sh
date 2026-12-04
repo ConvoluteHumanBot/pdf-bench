@@ -62,6 +62,10 @@ CORPUS_REPO="${PDFRS_SRC:-$ROOT/../pdfrs}"
 # Recompile the Java harnesses so edits to them are always picked up (~1 s).
 "$BENCH_HOME/jdk/bin/javac" -d "$BENCH_HOME/classes" -cp "$BENCH_HOME/openpdf-core.jar:$BENCH_HOME/lib/*" \
   "$ROOT/harness/OpenPdfBench.java" "$ROOT/harness/OpenPdfSignBench.java"
+if [ -d "$BENCH_HOME/itext/lib" ]; then
+  "$BENCH_HOME/jdk/bin/javac" -d "$BENCH_HOME/itext/classes" -cp "$BENCH_HOME/itext/lib/*" \
+    "$ROOT/harness/ITextBench.java" "$ROOT/harness/ITextSignBench.java"
+fi
 
 exec "$BENCH_HOME/venv/bin/python" "$ROOT/run.py" \
   --bench-home "$BENCH_HOME" --pdfrs-bin-dir "$CARGO_TARGET_DIR/release" \

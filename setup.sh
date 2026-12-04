@@ -7,6 +7,8 @@
 #   - OpenPDF, built from a git clone of $OPENPDF_REPO: a path or URL; default
 #     a checkout next to this repository (../OpenPDF or ../openPDF), else the
 #     upstream GitHub repository
+#   - iText Core, the latest release on Maven Central (or $ITEXT_VERSION), with
+#     its runtime dependencies, under $BENCH_HOME/itext
 #
 # The OpenPDF working tree is never modified: it is cloned (committed HEAD)
 # and built inside $BENCH_HOME.
@@ -108,5 +110,34 @@ mkdir -p classes
 javac -d classes -cp "openpdf-core.jar:lib/*" "$ROOT/harness/OpenPdfBench.java" "$ROOT/harness/OpenPdfSignBench.java"
 git -C openpdf-src log -1 --format='%h' > openpdf-commit.txt
 sed -n 's:.*<version>\(.*\)</version> *<!-- artifact.version -->.*:\1:p' openpdf-src/pom.xml | head -1 > openpdf-version.txt
+
+# --- iText Core -----------------------------------------------------------
+# Jars from Maven Central (kernel, sign, iText's BouncyCastle adapter and their
+# dependencies), collected with the Maven wrapper of the OpenPDF clone. Kept
+# apart from OpenPDF's lib/, which may use another BouncyCastle version.
+ITEXT_VERSION="${ITEXT_VERSION:-$(curl -fsSL https://repo1.maven.org/maven2/com/itextpdf/kernel/maven-metadata.xml \
+  | sed -n 's:.*<release>\(.*\)</release>.*:\1:p')}"
+[ -n "$ITEXT_VERSION" ] || { echo "could not find the latest iText version (set ITEXT_VERSION)" >&2; exit 1; }
+if [ "$(cat itext/version.txt 2>/dev/null)" != "$ITEXT_VERSION" ]; then
+  echo ">> fetching iText Core $ITEXT_VERSION"
+  rm -rf itext && mkdir -p itext
+  deps=""
+  for a in kernel sign bouncy-castle-adapter; do
+    deps="$deps<dependency><groupId>com.itextpdf</groupId><artifactId>$a</artifactId><version>$ITEXT_VERSION</version></dependency>"
+  done
+  cat > itext/pom.xml <<EOF
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>local.bench</groupId><artifactId>itext-deps</artifactId><version>1</version><packaging>pom</packaging>
+  <dependencies>$deps</dependencies>
+</project>
+EOF
+  sh openpdf-src/mvnw -q -B -f itext/pom.xml dependency:copy-dependencies \
+    -DincludeScope=runtime -DoutputDirectory="$BENCH_HOME/itext/lib"
+  echo "$ITEXT_VERSION" > itext/version.txt
+fi
+echo "iText Core $(cat itext/version.txt): $(ls itext/lib | wc -l) jars"
+mkdir -p itext/classes
+javac -d itext/classes -cp "itext/lib/*" "$ROOT/harness/ITextBench.java" "$ROOT/harness/ITextSignBench.java"
 
 echo ">> setup complete in $BENCH_HOME"

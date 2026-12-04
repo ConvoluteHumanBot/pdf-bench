@@ -6,13 +6,15 @@ Performance tracking for [pdfrs](https://github.com/ConvoluteHumanBot/pdf-tinker
 |---|---|---|---|
 | extract | **pdfrs** | Rust | `harness/pdfrs/` (`bench_extract`, built against pdf-tinker's `main` branch) |
 | extract | **OpenPDF** | Java | `harness/OpenPdfBench.java`, built from a clone of the OpenPDF repository |
+| extract | **iText Core** | Java | `harness/ITextBench.java` (latest release from Maven Central) |
 | extract | **MuPDF** | C (through PyMuPDF) | `harness/py_bench.py --lib pymupdf` |
 | extract | **pypdf** | Python | `harness/py_bench.py --lib pypdf` |
 | sign | **pdfrs** | Rust | `harness/pdfrs/` (`bench_sign`, feature `pades`) |
 | sign | **OpenPDF** | Java | `harness/OpenPdfSignBench.java` (PdfPKCS7 + BouncyCastle, SHA-256) |
+| sign | **iText Core** | Java | `harness/ITextSignBench.java` (PdfSigner, PAdES, SHA-256) |
 | sign | **pyHanko** | Python | `harness/pyhanko_sign_bench.py` |
 
-The other libraries are only *called* through their public APIs. None of their code or techniques is used in pdfrs.
+The other libraries are only *called* through their public APIs. None of their code or techniques is used in pdfrs. iText Core is licensed under the AGPL (or a commercial license). This repository contains only the MIT-licensed harness that calls its API. `setup.sh` downloads iText from Maven Central onto your machine, and it is never redistributed.
 
 ## Latest results
 
@@ -36,10 +38,10 @@ Every harness follows the same steps, in its own process for each document:
    - **sign:** the output size.
 
 **Checking signing outputs.** Run `./run.sh --operation sign [--key p256] --keep-outputs DIR` to keep each library's signed file. Then validate them, for example with pyHanko using `$BENCH_HOME/sign-cert.pem` (or `sign-cert-p256.pem`) as the trust root.
-- **RSA-2048:** all 42 outputs (14 documents × 3 libraries) are intact, valid and trusted, and the documents' 5 earlier signatures stay valid.
-- **ECDSA P-256:** the pdfrs and pyHanko outputs are intact, valid and trusted. OpenPDF's are intact, and their signature values verify, but OpenPDF labels the signature algorithm with the key OID (id-ecPublicKey, 1.2.840.10045.2.1) instead of `ecdsa-with-SHA256`, so pyHanko rejects them. The timing comparison is unaffected: the cryptographic work is the same.
+- **RSA-2048:** all outputs (14 documents × 4 libraries) are intact, valid and trusted, and the documents' 5 earlier signatures stay valid.
+- **ECDSA P-256:** the pdfrs, iText and pyHanko outputs are intact, valid and trusted. OpenPDF's are intact, and their signature values verify, but OpenPDF labels the signature algorithm with the key OID (id-ecPublicKey, 1.2.840.10045.2.1) instead of `ecdsa-with-SHA256`, so pyHanko rejects them. The timing comparison is unaffected: the cryptographic work is the same.
 
-**Signature formats differ slightly.** pdfrs and pyHanko produce PAdES (`ETSI.CAdES.detached`). OpenPDF has no PAdES mode, so it produces `adbe.pkcs7.detached` with SHA-256. The cryptographic work is equivalent.
+**Signature formats differ slightly.** pdfrs, iText and pyHanko produce PAdES (`ETSI.CAdES.detached`). OpenPDF has no PAdES mode, so it produces `adbe.pkcs7.detached` with SHA-256. The cryptographic work is equivalent.
 
 ## Sources and locations
 
@@ -50,6 +52,7 @@ No path in the scripts is specific to one machine. Everything has a default that
 | pdfrs | latest `main` of [pdf-tinker](https://github.com/ConvoluteHumanBot/pdf-tinker), cloned into `$BENCH_HOME/pdfrs-src` and fetched again on every run | `PDFRS_GIT=url-or-path`, `PDFRS_BRANCH=name`; `PDFRS_UPDATE=0` reuses the commit already fetched; `PDFRS_SRC=path/to/checkout` builds a local checkout as it is (any branch, uncommitted changes included) |
 | Corpus | `tests/corpus/` and its gitignored `tests/corpus/private/` in `PDFRS_SRC`, else in `../pdfrs` next to this repository, else in the clone | `./run.sh --corpus DIR...` |
 | OpenPDF | a clone next to this repository (`../OpenPDF` or `../openPDF`), else upstream GitHub | `OPENPDF_REPO=path-or-url` |
+| iText Core | the latest release on Maven Central, checked each time `setup.sh` runs | `ITEXT_VERSION=9.8.1` |
 | Tools, keys, build output | `~/pdfrs-bench` | `BENCH_HOME=dir` |
 | Rust | `cargo` on `PATH`, else `$CARGO_HOME/bin` (`~/.cargo/bin`) | `PATH` / `CARGO_HOME` |
 
@@ -58,7 +61,7 @@ The public pdfrs corpus may be empty: the reference results use the documents in
 ## Running (Linux / WSL)
 
 ```sh
-./setup.sh   # once: JDK 21, uv + venv (pypdf, PyMuPDF, pyHanko), OpenPDF + BouncyCastle, signing keys; all under $BENCH_HOME
+./setup.sh   # once: JDK 21, uv + venv (pypdf, PyMuPDF, pyHanko), OpenPDF + BouncyCastle, iText Core, signing keys; all under $BENCH_HOME
 ./run.sh                     # text extraction
 ./run.sh --operation sign    # signing (RSA-2048)
 ./run.sh --operation sign --key p256             # signing with ECDSA P-256
@@ -71,6 +74,7 @@ python3 run.py --render results/<file>.json      # re-render a saved run into it
 - **No sudo needed.** Everything is installed under `$BENCH_HOME`. Rust (stable) must be installed, for example with rustup.
 - **pdfrs is built from source.** `run.sh` points `harness/pdfrs/pdfrs-src` (a gitignored link, the harness's Cargo path dependency) at the source it builds. The report shows the commit and branch (`-dirty` for uncommitted changes). pdfrs is not a Cargo git dependency because the pdf-tinker repository uses SHA-256 object IDs, which Cargo cannot fetch. Git 2.29 or later is required.
 - **OpenPDF is built from a clone.** `setup.sh` clones the committed `HEAD` of `OPENPDF_REPO` and never modifies that working tree.
+- **iText comes from Maven Central.** `setup.sh` collects the jars (kernel, sign, iText's BouncyCastle adapter and their dependencies) into `$BENCH_HOME/itext`, using the Maven wrapper of the OpenPDF clone. They are kept apart from OpenPDF's BouncyCastle jars. If iText is not installed yet, runs skip it until you re-run `setup.sh`.
 
 ## Results and privacy
 
