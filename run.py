@@ -137,16 +137,11 @@ def environment(args):
                 break
     except OSError:
         pass
-    pdfrs = str(args.pdfrs_repo)
-    rev = subprocess.run(["git", "-C", pdfrs, "rev-parse", "--short", "HEAD"],
-                         capture_output=True, text=True).stdout.strip()
-    dirty = subprocess.run(["git", "-C", pdfrs, "status", "--porcelain", "--untracked-files=no"],
-                           capture_output=True, text=True).stdout.strip()
     return {
         "date": datetime.datetime.now().isoformat(timespec="seconds"),
         "cpu": cpu,
         "os": f"{platform.system()} {platform.release()}",
-        "pdfrs_commit": rev + ("-dirty" if dirty else ""),
+        "pdfrs_commit": args.pdfrs_commit,
         "pdfrs_build": args.pdfrs_build,
         "operation": args.operation,
         **({"key_type": args.key, "key": KEYS[args.key][1]} if args.operation == "sign" else {}),
@@ -159,16 +154,19 @@ def environment(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--bench-home", default=os.path.expanduser("~/pdfrs-bench"))
+    p.add_argument("--bench-home", default=os.environ.get("BENCH_HOME") or os.path.expanduser("~/pdfrs-bench"),
+                   help="tools installed by setup.sh (default: $BENCH_HOME, else ~/pdfrs-bench)")
     p.add_argument("--operation", choices=["extract", "sign"], default="extract")
     p.add_argument("--key", choices=list(KEYS), default="rsa",
                    help="sign: signing key type (results go to *-sign-<key>.json unless rsa)")
     p.add_argument("--pdfrs-bin-dir", help="directory with the bench_extract / bench_sign binaries")
     p.add_argument("--render", metavar="RESULTS_JSON", help="only re-render the latest report from a saved results file")
     p.add_argument("--pdfrs-build", default="release", help="description of the pdfrs build, for the report")
+    p.add_argument("--pdfrs-commit", default="?", help="pdfrs commit that was built, for the report")
     p.add_argument("--libs", nargs="+", help="libraries to run (default: all for the operation)")
     p.add_argument("--keep-outputs", metavar="DIR", help="sign: write each library's signed output here, for validation")
-    p.add_argument("--pdfrs-repo", default=str(ROOT.parent / "pdfrs"), help="pdfrs checkout (for its commit and default corpus)")
+    p.add_argument("--pdfrs-repo", default=str(ROOT.parent / "pdfrs"),
+                   help="pdfrs checkout providing the default corpus (default: ../pdfrs next to this repository)")
     p.add_argument("--corpus", nargs="+", help="directories with PDFs (default: the pdfrs corpus, incl. private/)")
     p.add_argument("--warmup", type=int, default=3)
     p.add_argument("--iterations", type=int, default=10)
@@ -195,7 +193,7 @@ def main():
 
     files = corpus(args.corpus)
     if not files:
-        sys.exit("no PDF files found in " + ", ".join(args.corpus))
+        sys.exit("no PDF files found in " + ", ".join(args.corpus) + "; pass --corpus DIR...")
     libs = harnesses(args)
     env = environment(args)
     print(f"{len(files)} documents x {len(libs)} libraries ({', '.join(libs)})", file=sys.stderr)

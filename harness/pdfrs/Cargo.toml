@@ -18,8 +18,10 @@ name = "profile_sign"
 path = "src/bin/profile_sign.rs"
 
 [dependencies]
-# Local pdfrs checkout, expected next to this repository (../pdfrs).
-pdfrs = { path = "../../../pdfrs", features = ["pades"] }
+# pdfrs source: pdfrs-src is a gitignored link that run.sh points at a clone of
+# pdf-tinker's main branch (or at PDFRS_SRC). Not a Cargo git dependency: the
+# pdf-tinker repository uses SHA-256 object IDs, which Cargo cannot fetch.
+pdfrs = { path = "pdfrs-src", features = ["pades"] }
 
 [lints.rust]
 unsafe_code = "forbid"

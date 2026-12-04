@@ -4,7 +4,9 @@
 # Installs, under $BENCH_HOME (default ~/pdfrs-bench):
 #   - Eclipse Temurin JDK 21           (to build and run OpenPDF)
 #   - uv + a Python venv with pypdf and PyMuPDF (MuPDF's official binding)
-#   - OpenPDF, built from a git clone of $OPENPDF_REPO (default ../openPDF)
+#   - OpenPDF, built from a git clone of $OPENPDF_REPO: a path or URL; default
+#     a checkout next to this repository (../OpenPDF or ../openPDF), else the
+#     upstream GitHub repository
 #
 # The OpenPDF working tree is never modified: it is cloned (committed HEAD)
 # and built inside $BENCH_HOME.
@@ -14,15 +16,25 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 BENCH_HOME="${BENCH_HOME:-$HOME/pdfrs-bench}"
-OPENPDF_REPO="${OPENPDF_REPO:-$ROOT/../openPDF}"
+if [ -z "${OPENPDF_REPO:-}" ]; then
+  OPENPDF_REPO="https://github.com/LibrePDF/OpenPDF.git"
+  for d in "$ROOT/../OpenPDF" "$ROOT/../openPDF"; do
+    [ -d "$d/.git" ] && { OPENPDF_REPO="$(cd "$d" && pwd)"; break; }
+  done
+fi
 mkdir -p "$BENCH_HOME"
 cd "$BENCH_HOME"
 
 # --- JDK 21 -------------------------------------------------------------
 if [ ! -x jdk/bin/java ]; then
-  echo ">> downloading Temurin JDK 21"
+  case "$(uname -m)" in
+    x86_64 | amd64) arch=x64 ;;
+    aarch64 | arm64) arch=aarch64 ;;
+    *) echo "unsupported CPU architecture: $(uname -m)" >&2; exit 1 ;;
+  esac
+  echo ">> downloading Temurin JDK 21 ($arch)"
   curl -fsSL -o jdk.tar.gz \
-    "https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse"
+    "https://api.adoptium.net/v3/binary/latest/21/ga/linux/$arch/jdk/hotspot/normal/eclipse"
   mkdir -p jdk && tar -xzf jdk.tar.gz -C jdk --strip-components=1 && rm jdk.tar.gz
 fi
 export JAVA_HOME="$BENCH_HOME/jdk"

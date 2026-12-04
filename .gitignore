@@ -1,4 +1,7 @@
-# Cargo output (run.sh builds into ~/pdfrs-bench/target; this covers manual builds)
+# Link to the pdfrs source, created by run.sh
+harness/pdfrs/pdfrs-src
+
+# Cargo output (run.sh builds into $BENCH_HOME/target; this covers manual builds)
 target/
 
 # Python

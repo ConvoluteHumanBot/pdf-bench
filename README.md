@@ -4,8 +4,8 @@ Performance tracking for [pdfrs](https://github.com/ConvoluteHumanBot/pdf-tinker
 
 | Operation | Library | Language | Harness |
 |---|---|---|---|
-| extract | **pdfrs** | Rust | `harness/pdfrs/` (`bench_extract`, using a local pdfrs checkout) |
-| extract | **OpenPDF** | Java | `harness/OpenPdfBench.java`, built from a local clone of the OpenPDF repository |
+| extract | **pdfrs** | Rust | `harness/pdfrs/` (`bench_extract`, built against pdf-tinker's `main` branch) |
+| extract | **OpenPDF** | Java | `harness/OpenPdfBench.java`, built from a clone of the OpenPDF repository |
 | extract | **MuPDF** | C (through PyMuPDF) | `harness/py_bench.py --lib pymupdf` |
 | extract | **pypdf** | Python | `harness/py_bench.py --lib pypdf` |
 | sign | **pdfrs** | Rust | `harness/pdfrs/` (`bench_sign`, feature `pades`) |
@@ -35,40 +35,42 @@ Every harness follows the same steps, in its own process for each document:
    - **extract:** pages, non-whitespace characters extracted (a coverage sanity check across libraries) and per-page errors;
    - **sign:** the output size.
 
-**Checking signing outputs.** Run `./run.sh --operation sign [--key p256] --keep-outputs DIR` to keep each library's signed file. Then validate them, for example with pyHanko using `~/pdfrs-bench/sign-cert.pem` (or `sign-cert-p256.pem`) as the trust root.
+**Checking signing outputs.** Run `./run.sh --operation sign [--key p256] --keep-outputs DIR` to keep each library's signed file. Then validate them, for example with pyHanko using `$BENCH_HOME/sign-cert.pem` (or `sign-cert-p256.pem`) as the trust root.
 - **RSA-2048:** all 42 outputs (14 documents × 3 libraries) are intact, valid and trusted, and the documents' 5 earlier signatures stay valid.
 - **ECDSA P-256:** the pdfrs and pyHanko outputs are intact, valid and trusted. OpenPDF's are intact, and their signature values verify, but OpenPDF labels the signature algorithm with the key OID (id-ecPublicKey, 1.2.840.10045.2.1) instead of `ecdsa-with-SHA256`, so pyHanko rejects them. The timing comparison is unaffected: the cryptographic work is the same.
 
 **Signature formats differ slightly.** pdfrs and pyHanko produce PAdES (`ETSI.CAdES.detached`). OpenPDF has no PAdES mode, so it produces `adbe.pkcs7.detached` with SHA-256. The cryptographic work is equivalent.
 
-## Layout
+## Sources and locations
 
-Clone the repositories side by side:
+No path in the scripts is specific to one machine. Everything has a default that works from a fresh clone, and can be overridden with an environment variable:
 
-```text
-github/
-├── pdfrs/              pdfrs (pdf-tinker): built from source, provides the default corpus
-├── openPDF/            OpenPDF repository: cloned and built by setup.sh
-└── pdf-bench/          this repository (any folder name works)
-```
+| What | Default | Override |
+|---|---|---|
+| pdfrs | latest `main` of [pdf-tinker](https://github.com/ConvoluteHumanBot/pdf-tinker), cloned into `$BENCH_HOME/pdfrs-src` and fetched again on every run | `PDFRS_GIT=url-or-path`, `PDFRS_BRANCH=name`; `PDFRS_UPDATE=0` reuses the commit already fetched; `PDFRS_SRC=path/to/checkout` builds a local checkout as it is (any branch, uncommitted changes included) |
+| Corpus | `tests/corpus/` and its gitignored `tests/corpus/private/` in `PDFRS_SRC`, else in `../pdfrs` next to this repository, else in the clone | `./run.sh --corpus DIR...` |
+| OpenPDF | a clone next to this repository (`../OpenPDF` or `../openPDF`), else upstream GitHub | `OPENPDF_REPO=path-or-url` |
+| Tools, keys, build output | `~/pdfrs-bench` | `BENCH_HOME=dir` |
+| Rust | `cargo` on `PATH`, else `$CARGO_HOME/bin` (`~/.cargo/bin`) | `PATH` / `CARGO_HOME` |
 
-Override the locations with `PDFRS_REPO` and `OPENPDF_REPO`. The pdfrs harness has a Cargo path dependency on `../../../pdfrs`.
+The public pdfrs corpus may be empty: the reference results use the documents in a local `tests/corpus/private/`. Without a local pdfrs checkout, pass your own documents with `--corpus`.
 
 ## Running (Linux / WSL)
 
 ```sh
-./setup.sh   # once: JDK 21, uv + venv (pypdf, PyMuPDF, pyHanko), OpenPDF + BouncyCastle, signing keys; all under ~/pdfrs-bench
+./setup.sh   # once: JDK 21, uv + venv (pypdf, PyMuPDF, pyHanko), OpenPDF + BouncyCastle, signing keys; all under $BENCH_HOME
 ./run.sh                     # text extraction
 ./run.sh --operation sign    # signing (RSA-2048)
 ./run.sh --operation sign --key p256             # signing with ECDSA P-256
 ./run.sh --libs pdfrs mupdf --iterations 20      # subset / more iterations
 ./run.sh --corpus path/to/pdfs                   # other documents
+PDFRS_SRC=../pdfrs ./run.sh                      # a local pdfrs checkout instead of main
 python3 run.py --render results/<file>.json      # re-render a saved run into its latest-*.md
 ```
 
-- **No sudo needed.** Everything is installed under `~/pdfrs-bench`. Rust is expected in `~/.cargo/bin`.
+- **No sudo needed.** Everything is installed under `$BENCH_HOME`. Rust (stable) must be installed, for example with rustup.
+- **pdfrs is built from source.** `run.sh` points `harness/pdfrs/pdfrs-src` (a gitignored link, the harness's Cargo path dependency) at the source it builds. The report shows the commit and branch (`-dirty` for uncommitted changes). pdfrs is not a Cargo git dependency because the pdf-tinker repository uses SHA-256 object IDs, which Cargo cannot fetch. Git 2.29 or later is required.
 - **OpenPDF is built from a clone.** `setup.sh` clones the committed `HEAD` of `OPENPDF_REPO` and never modifies that working tree.
-- **Default corpus:** pdfrs's `tests/corpus/` plus its gitignored `tests/corpus/private/`.
 
 ## Results and privacy
 
